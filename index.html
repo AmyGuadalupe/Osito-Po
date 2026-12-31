@@ -6,7 +6,7 @@
   <title>Oído — Para mi amor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-deep: #12060a;
@@ -17,7 +17,6 @@
       --ink: #1b0f13;
       --muted: #8a6c75;
       --glass: rgba(255, 248, 242, 0.08);
-      --line: rgba(229, 190, 123, 0.3);
     }
 
     * { box-sizing: border-box; }
@@ -35,7 +34,6 @@
       overflow-x: hidden;
     }
 
-    /* Fondo de estrellas y garabatos */
     .doodles-bg {
       position: fixed;
       inset: 0;
@@ -55,7 +53,6 @@
       padding: 24px 18px 60px;
     }
 
-    /* Barra superior con sobre de carta */
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -79,7 +76,6 @@
       text-transform: uppercase;
     }
 
-    /* Sobre de carta interactivo */
     .envelope-btn {
       position: relative;
       background: #fbf4ea;
@@ -96,20 +92,12 @@
     }
 
     .envelope-btn:hover {
-      transform: translateY(-2px) rotate(-1deg);
+      transform: translateY(-2px) rotate(-2deg);
       box-shadow: 0 12px 26px rgba(0,0,0,0.45);
     }
 
-    .envelope-icon {
-      font-size: 24px;
-      color: var(--wine);
-      line-height: 1;
-    }
-
-    .envelope-label {
-      text-align: left;
-    }
-
+    .envelope-icon { font-size: 24px; color: var(--wine); line-height: 1; }
+    .envelope-label { text-align: left; }
     .envelope-label span {
       display: block;
       font-size: 9px;
@@ -117,13 +105,11 @@
       letter-spacing: 0.08em;
       color: var(--muted);
     }
-
     .envelope-label strong {
       font-family: 'Fraunces', serif;
       font-size: 13px;
       color: var(--wine);
     }
-
     .envelope-decor {
       position: absolute;
       top: -12px;
@@ -137,12 +123,7 @@
       to { transform: translateY(-5px); }
     }
 
-    /* Cabecera */
-    .hero {
-      text-align: center;
-      margin-bottom: 24px;
-      position: relative;
-    }
+    .hero { text-align: center; margin-bottom: 24px; }
 
     h1 {
       margin: 10px 0 6px;
@@ -176,11 +157,7 @@
       justify-content: center;
       gap: 12px;
     }
-
-    .monogram span {
-      position: relative;
-    }
-
+    .monogram span { position: relative; }
     .monogram span::after {
       content: '✨';
       font-size: 10px;
@@ -190,34 +167,35 @@
       opacity: 0.7;
     }
 
-    /* Contenedor vertical Scrapbook */
     .scrapbook-stack {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 18px;
       position: relative;
     }
 
-    /* Anotaciones hechas a mano alrededor */
+    /* Anotaciones manuscritas más grandes e inclinadas */
     .doodle-note {
       position: absolute;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
+      font-family: 'Caveat', cursive;
+      font-weight: 700;
       color: var(--gold);
-      font-size: 13px;
-      opacity: 0.85;
+      font-size: 24px;
+      line-height: 1.05;
+      opacity: 0.95;
       pointer-events: none;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.45);
     }
 
-    @media (max-width: 800px) { .doodle-note { display: none; } }
+    @media (max-width: 1020px) { .doodle-note { display: none; } }
 
-    .note-headphones { left: -140px; top: 20px; width: 120px; text-align: right; }
-    .note-date { right: -140px; top: 60px; width: 120px; text-align: left; }
-    .note-love { left: -140px; top: 220px; width: 120px; text-align: right; }
-    .note-listen { right: -140px; top: 260px; width: 120px; text-align: left; }
-    .note-for { left: -140px; top: 400px; width: 120px; text-align: right; }
+    .note-headphones { left: -175px; top: 18px; width: 155px; text-align: right; transform: rotate(-9deg); }
+    .note-date       { right: -175px; top: 45px; width: 155px; text-align: left;  transform: rotate(8deg); }
+    .note-love       { left: -175px; top: 205px; width: 155px; text-align: right; transform: rotate(6deg); }
+    .note-listen     { right: -175px; top: 245px; width: 155px; text-align: left;  transform: rotate(-7deg); }
+    .note-for        { left: -175px; top: 390px; width: 155px; text-align: right; transform: rotate(-8deg); }
+    .note-extra      { right: -175px; top: 430px; width: 155px; text-align: left;  transform: rotate(9deg); }
 
-    /* Tarjetas de canciones */
     .song-card {
       background: var(--cream);
       color: var(--ink);
@@ -228,7 +206,6 @@
       position: relative;
     }
 
-    /* Efecto cinta washi tape en las esquinas */
     .song-card::before {
       content: '';
       position: absolute;
@@ -261,8 +238,8 @@
       place-items: center;
       box-shadow: 0 8px 16px rgba(0,0,0,0.3);
     }
-
     .disc.playing { animation: spin 3.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     .vinyl-core {
       width: 30px;
@@ -277,23 +254,10 @@
       place-items: center;
     }
 
-    .song-title {
-      margin: 0;
-      font-family: 'Fraunces', serif;
-      font-size: 1.35rem;
-      color: var(--ink);
-    }
-
-    .song-decor-icon {
-      margin-left: auto;
-      font-size: 16px;
-      color: var(--wine);
-      opacity: 0.7;
-    }
-
+    .song-title { margin: 0; font-family: 'Fraunces', serif; font-size: 1.35rem; color: var(--ink); }
+    .song-decor-icon { margin-left: auto; font-size: 18px; color: var(--wine); opacity: 0.75; }
     audio { width: 100%; height: 36px; accent-color: var(--wine); }
 
-    /* Bloque destacado para la nota de voz */
     .voice-box {
       background: linear-gradient(145deg, #fffcf6, #f2e3d0);
       border: 2px solid var(--gold);
@@ -302,14 +266,7 @@
       box-shadow: 0 20px 42px rgba(0, 0, 0, 0.4);
       position: relative;
     }
-
-    .voice-box::after {
-      content: '💌';
-      position: absolute;
-      top: -12px;
-      right: 20px;
-      font-size: 20px;
-    }
+    .voice-box::after { content: '💌'; position: absolute; top: -12px; right: 20px; font-size: 20px; }
 
     .polaroid-badge {
       display: flex;
@@ -326,22 +283,11 @@
       border: 1px solid rgba(229, 190, 123, 0.35);
     }
 
-    /* PÁGINA 2: CARTA INTERACTIVA */
     .page { display: none; }
     .page.active { display: block; animation: appear 0.35s ease; }
+    @keyframes appear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 
-    @keyframes appear {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .letter-stage {
-      display: grid;
-      place-items: center;
-      min-height: 60vh;
-      padding: 10px 0;
-    }
-
+    .letter-stage { display: grid; place-items: center; min-height: 60vh; padding: 10px 0; }
     .letter-paper {
       width: 100%;
       max-width: 620px;
@@ -357,15 +303,7 @@
       box-shadow: 0 24px 55px rgba(0,0,0,0.5);
       position: relative;
     }
-
-    .letter-paper::before {
-      content: '🌸';
-      position: absolute;
-      top: 15px;
-      right: 20px;
-      font-size: 22px;
-    }
-
+    .letter-paper::before { content: '🌸'; position: absolute; top: 15px; right: 20px; font-size: 22px; }
     .letter-paper h2 {
       margin: 0 0 16px;
       font-family: 'Cormorant Garamond', Georgia, serif;
@@ -374,22 +312,8 @@
       border-bottom: 1px dashed rgba(122, 27, 52, 0.25);
       padding-bottom: 10px;
     }
-
-    .letter-paper p {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.4rem;
-      line-height: 1.6;
-      margin: 0 0 16px;
-    }
-
-    .letter-sign {
-      margin-top: 24px;
-      font-family: 'Fraunces', serif;
-      font-size: 1.15rem;
-      color: var(--wine);
-      font-weight: 700;
-    }
-
+    .letter-paper p { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.4rem; line-height: 1.6; margin: 0 0 16px; }
+    .letter-sign { margin-top: 24px; font-family: 'Fraunces', serif; font-size: 1.15rem; color: var(--wine); font-weight: 700; }
     .close-btn {
       margin-top: 18px;
       background: var(--wine);
@@ -401,19 +325,12 @@
       font-size: 13px;
       cursor: pointer;
     }
-
-    footer {
-      margin-top: 48px;
-      text-align: center;
-      font-size: 12px;
-      color: rgba(251, 244, 234, 0.65);
-    }
+    footer { margin-top: 48px; text-align: center; font-size: 12px; color: rgba(251, 244, 234, 0.65); }
   </style>
 </head>
 <body>
   <div class="doodles-bg" aria-hidden="true"></div>
 
-  <!-- PÁGINA 1: OÍDO -->
   <section id="page-oido" class="page active">
     <div class="wrap">
       <div class="topbar">
@@ -421,7 +338,7 @@
         <button class="envelope-btn" type="button" onclick="goPage('page-carta')">
           <div class="envelope-icon">✉️</div>
           <div class="envelope-label">
-            <span>Para Fred</span>
+            <span>Para ti</span>
             <strong>Carta para ti ♥</strong>
           </div>
           <div class="envelope-decor">✨</div>
@@ -437,14 +354,13 @@
       </header>
 
       <main class="scrapbook-stack">
-        <!-- Notas garabateadas alrededor -->
-        <div class="doodle-note note-headphones">🎧 Escucha con audífonos →</div>
-        <div class="doodle-note note-date">✨ 31 de diciembre</div>
-        <div class="doodle-note note-love">♥ Hecho con amor</div>
+        <div class="doodle-note note-headphones">🎧 Escucha con<br>audífonos →</div>
+        <div class="doodle-note note-date">✨ 31 de<br>diciembre</div>
+        <div class="doodle-note note-love">♥ Hecho con<br>mucho amor</div>
         <div class="doodle-note note-listen">← Escúchame</div>
-        <div class="doodle-note note-for">Para mi Fred 🎶</div>
+        <div class="doodle-note note-for">Para mi<br>amor 🎶</div>
+        <div class="doodle-note note-extra">¡Feliz<br>cumpleaños! ✨</div>
 
-        <!-- F -->
         <article class="song-card">
           <div class="song-top">
             <button class="disc" type="button" data-audio="a1" aria-label="Reproducir canción F">
@@ -456,7 +372,6 @@
           <audio id="a1" controls preload="metadata" src="cancion-f.mp3"></audio>
         </article>
 
-        <!-- R -->
         <article class="song-card">
           <div class="song-top">
             <button class="disc" type="button" data-audio="a2" aria-label="Reproducir canción R">
@@ -468,7 +383,6 @@
           <audio id="a2" controls preload="metadata" src="cancion-r.mp3"></audio>
         </article>
 
-        <!-- E -->
         <article class="song-card">
           <div class="song-top">
             <button class="disc" type="button" data-audio="a3" aria-label="Reproducir canción E">
@@ -480,7 +394,6 @@
           <audio id="a3" controls preload="metadata" src="cancion-e.mp3"></audio>
         </article>
 
-        <!-- D -->
         <article class="song-card">
           <div class="song-top">
             <button class="disc" type="button" data-audio="a4" aria-label="Reproducir canción D">
@@ -492,7 +405,6 @@
           <audio id="a4" controls preload="metadata" src="cancion-d.mp3"></audio>
         </article>
 
-        <!-- NOTA DE VOZ -->
         <article class="voice-box">
           <div class="song-top">
             <button class="disc" type="button" data-audio="a5" aria-label="Reproducir nota de voz">
@@ -511,11 +423,10 @@
     </div>
   </section>
 
-  <!-- PÁGINA 2: CARTA INTERACTIVA -->
   <section id="page-carta" class="page">
     <div class="wrap">
       <div class="topbar">
-        <button class="nav-btn ghost" type="button" onclick="goPage('page-oido')">← Volver a las canciones</button>
+        <button class="envelope-btn" type="button" onclick="goPage('page-oido')">← Volver a las canciones</button>
         <span class="badge">Mi carta para ti</span>
       </div>
 
@@ -550,9 +461,7 @@
         else audio.pause();
       });
 
-      const sync = (playing) => {
-        btn.classList.toggle('playing', playing);
-      };
+      const sync = (playing) => { btn.classList.toggle('playing', playing); };
 
       audio.addEventListener('play', () => {
         audios.forEach((a) => { if (a !== audio) a.pause(); });
