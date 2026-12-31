@@ -4,446 +4,244 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Oído — Para mi amor</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,600&family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-deep: #12060a;
-      --wine: #6e172c;
-      --wine-bright: #a62646;
-      --gold: #e5be7b;
+      --bg: #14050a;
+      --wine: #7a1b34;
+      --wine-2: #a8284b;
+      --gold: #e6be7a;
       --cream: #fbf4ea;
-      --ink: #1b0f13;
-      --muted: #6c555c;
-      --glass: rgba(255, 248, 242, 0.08);
-      --line: rgba(229, 190, 123, 0.34);
+      --ink: #1c0f13;
     }
-
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
       min-height: 100vh;
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       color: var(--cream);
       background:
-        radial-gradient(ellipse 85% 55% at 50% -10%, rgba(166, 38, 70, 0.58), transparent 65%),
-        radial-gradient(circle at 12% 35%, rgba(229, 190, 123, 0.16), transparent 42%),
-        radial-gradient(circle at 90% 75%, rgba(110, 23, 44, 0.65), transparent 50%),
-        var(--bg-deep);
-      overflow-x: hidden;
+        radial-gradient(circle at 50% -5%, rgba(168, 40, 75, 0.55), transparent 60%),
+        radial-gradient(circle at 15% 75%, rgba(230, 190, 122, 0.14), transparent 45%),
+        var(--bg);
     }
+    .page { display: none; max-width: 980px; margin: 0 auto; padding: 34px 20px 72px; }
+    .page.active { display: block; animation: appear 0.3s ease; }
+    @keyframes appear { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-    .stars {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        radial-gradient(1.5px 1.5px at 12% 20%, rgba(255,244,234,0.6), transparent),
-        radial-gradient(1px 1px at 78% 14%, rgba(229,190,123,0.7), transparent),
-        radial-gradient(1.5px 1.5px at 34% 72%, rgba(255,244,234,0.45), transparent),
-        radial-gradient(1px 1px at 88% 58%, rgba(255,244,234,0.5), transparent),
-        radial-gradient(1.2px 1.2px at 56% 90%, rgba(229,190,123,0.45), transparent);
-      opacity: 0.85;
-    }
-
-    .wrap {
-      position: relative;
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 34px 22px 68px;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 16px 16px 28px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 28px;
-    }
-
-    .kicker {
-      display: inline-flex;
+    .topbar {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      padding: 6px 18px;
+      gap: 12px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      padding: 6px 16px;
       border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--glass);
+      border: 1px solid rgba(230, 190, 122, 0.45);
       color: var(--gold);
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.25em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
     }
+    .nav-btn {
+      border: 1px solid rgba(230, 190, 122, 0.55);
+      background: linear-gradient(135deg, var(--wine-2), var(--wine));
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    }
+    .nav-btn.ghost { background: rgba(255,244,234,0.08); color: var(--cream); }
 
+    .hero { text-align: center; margin-bottom: 30px; }
     h1 {
-      margin: 16px 0 8px;
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: clamp(2.8rem, 7vw, 4.7rem);
-      line-height: 0.98;
-      letter-spacing: -0.03em;
-      background: linear-gradient(135deg, #fff8f0 15%, var(--gold) 65%, #f3a6b8 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      margin: 0 0 10px;
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.5rem, 6.5vw, 4.4rem);
+      line-height: 1;
+      color: #ffe9c4;
     }
-
-    .hero-quote {
+    .subtitle {
       margin: 0 auto;
-      max-width: 640px;
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      max-width: 620px;
+      font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: clamp(1.35rem, 3vw, 1.8rem);
-      color: rgba(251, 244, 234, 0.9);
+      font-size: 1.5rem;
+      color: rgba(251,244,234,0.88);
     }
 
-    .monogram-line {
-      margin-top: 14px;
-      font-family: 'Fraunces', serif;
-      font-size: 1.05rem;
-      letter-spacing: 0.45em;
-      color: var(--gold);
-      text-transform: uppercase;
-    }
-
-    /* Dos bloques grandes lado a lado */
-    .split {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
-      gap: 24px;
-      align-items: start;
-    }
-
-    @media (max-width: 900px) {
-      .split { grid-template-columns: 1fr; }
-    }
-
-    .section-label {
-      margin: 0 0 14px;
-      font-family: 'Fraunces', serif;
-      font-size: 1.55rem;
-      color: var(--cream);
+    .name-row {
       display: flex;
-      align-items: center;
-      gap: 10px;
+      justify-content: center;
+      gap: 18px;
+      margin: 22px 0 30px;
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .name-row span.lit {
+      color: #fff;
+      text-shadow: 0 0 18px rgba(230, 190, 122, 0.9);
+      transform: scale(1.12);
     }
 
-    .section-label::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--line);
-    }
-
-    .track-grid {
+    .songs-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      gap: 18px;
     }
+    @media (max-width: 680px) { .songs-grid { grid-template-columns: 1fr; } }
 
-    @media (max-width: 580px) {
-      .track-grid { grid-template-columns: 1fr; }
-    }
-
-    .track-card {
+    .song-card {
       background: var(--cream);
       color: var(--ink);
       border-radius: 26px;
       padding: 22px;
-      border: 1px solid rgba(229, 190, 123, 0.6);
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.38);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+      box-shadow: 0 20px 44px rgba(0,0,0,0.38);
+      border: 1px solid rgba(230,190,122,0.5);
     }
+    .song-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
 
-    .track-head {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .vinyl {
-      flex: 0 0 82px;
-      width: 82px;
-      height: 82px;
+    .disc {
+      width: 74px;
+      height: 74px;
       border-radius: 50%;
       border: 0;
       cursor: pointer;
-      background:
-        repeating-radial-gradient(circle at center, #141113 0 3px, #2b2326 3.5px 5.5px);
+      flex: 0 0 74px;
+      background: repeating-radial-gradient(circle, #141113 0 3px, #2f2529 4px 6px);
       display: grid;
       place-items: center;
-      box-shadow: 0 10px 22px rgba(0,0,0,0.35);
     }
-
-    .vinyl.playing { animation: spin 3.8s linear infinite; }
+    .disc.playing { animation: spin 3.6s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    .vinyl-core {
-      width: 32px;
-      height: 32px;
+    .letter-core {
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--gold), var(--wine));
       color: #fff;
-      font-size: 13px;
-      font-weight: 700;
+      font-family: 'Fraunces', serif;
+      font-weight: 800;
+      font-size: 16px;
       display: grid;
       place-items: center;
     }
 
-    .tag-mini {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--wine);
-    }
+    .initial-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--wine); }
+    .song-title { margin: 2px 0 0; font-family: 'Fraunces', serif; font-size: 1.35rem; }
+    audio { width: 100%; height: 36px; accent-color: var(--wine); }
 
-    .track-title {
-      margin: 4px 0 0;
-      font-family: 'Fraunces', serif;
-      font-size: 1.38rem;
-      line-height: 1.15;
-    }
-
-    .eq {
-      display: flex;
-      align-items: flex-end;
-      gap: 3px;
-      height: 18px;
-      margin-top: 6px;
-    }
-
-    .eq i {
-      display: block;
-      width: 4px;
-      height: 5px;
-      border-radius: 3px;
-      background: var(--wine-bright);
-    }
-
-    .track-card.playing .eq i,
-    .voice-banner.playing .eq i {
-      animation: eqBounce 0.7s ease-in-out infinite alternate;
-    }
-    .eq i:nth-child(2) { animation-delay: 0.15s; }
-    .eq i:nth-child(3) { animation-delay: 0.3s; }
-    .eq i:nth-child(4) { animation-delay: 0.45s; }
-
-    @keyframes eqBounce {
-      from { height: 4px; }
-      to { height: 18px; }
-    }
-
-    audio { width: 100%; height: 38px; accent-color: var(--wine); }
-
-    .voice-banner {
-      margin-top: 18px;
-      background: linear-gradient(145deg, #fffcf7, #f3e4d2);
+    .voice-box {
+      margin-top: 20px;
+      background: linear-gradient(145deg, #fffcf7, #f3e4d3);
       color: var(--ink);
       border-radius: 28px;
       padding: 24px;
       border: 2px solid var(--gold);
-      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.42);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+      box-shadow: 0 22px 48px rgba(0,0,0,0.4);
     }
 
-    /* Carta siempre visible al costado */
-    .letter-card {
-      position: sticky;
-      top: 24px;
-      background: linear-gradient(170deg, #fffcf7 0%, #f5e8d8 100%);
+    /* Página 2: Carta interactiva */
+    .envelope-stage {
+      display: grid;
+      place-items: center;
+      min-height: 62vh;
+    }
+    .seal-card {
+      width: 100%;
+      max-width: 640px;
+      background: linear-gradient(170deg, #fffcf7, #f5e7d6);
       color: var(--ink);
       border-radius: 30px;
-      padding: 34px 30px;
-      border: 1.5px solid rgba(229, 190, 123, 0.75);
-      box-shadow: 0 26px 58px rgba(0, 0, 0, 0.45);
-    }
-
-    @media (max-width: 900px) {
-      .letter-card { position: static; }
-    }
-
-    .letter-kicker {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--wine);
-      margin-bottom: 8px;
-    }
-
-    .letter-card h2 {
-      margin: 0 0 18px;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 2.5rem;
-      line-height: 1;
-      color: var(--wine);
-    }
-
-    .letter-card p {
-      margin: 0 0 16px;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.32rem;
-      line-height: 1.62;
-    }
-
-    .letter-sign {
-      margin-top: 22px;
-      padding-top: 16px;
-      border-top: 1px dashed rgba(110, 23, 44, 0.3);
-      font-family: 'Fraunces', serif;
-      font-size: 1.1rem;
-      color: var(--wine);
-    }
-
-    .photo-slot {
-      margin-top: 22px;
-      text-align: center;
-    }
-
-    .photo-slot img {
-      width: 100%;
-      max-height: 290px;
-      object-fit: cover;
-      border-radius: 20px;
+      padding: 36px 30px;
       border: 2px solid var(--gold);
+      box-shadow: 0 28px 60px rgba(0,0,0,0.48);
     }
-
-    footer {
-      margin-top: 48px;
-      text-align: center;
-      font-size: 13px;
-      color: rgba(251, 244, 234, 0.65);
+    .seal-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 22px;
+      background: linear-gradient(135deg, var(--wine-2), var(--wine));
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
     }
+    .letter-body {
+      display: none;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px dashed rgba(122,27,52,0.35);
+    }
+    .letter-body.open { display: block; animation: appear 0.35s ease; }
+    .letter-body p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      line-height: 1.62;
+      margin: 0 0 16px;
+    }
+    .sign { font-family: 'Fraunces', serif; color: var(--wine); font-weight: 700; font-size: 1.15rem; }
   </style>
 </head>
 <body>
-  <div class="stars" aria-hidden="true"></div>
+  <!-- PÁGINA 1: OÍDO (4 CANCIONES F-R-E-D + NOTA DE VOZ) -->
+  <section id="page-oido" class="page active">
+    <div class="topbar">
+      <span class="badge">Sentido del Oído</span>
+      <button class="nav-btn" type="button" onclick="goPage('page-carta')">Abrir mi carta →</button>
+    </div>
 
-  <div class="wrap">
     <header class="hero">
-      <div class="kicker">Sentido del Oído</div>
       <h1>Feliz cumpleaños, amor</h1>
-      <p class="hero-quote">“Cuatro canciones para armar tu nombre y una voz para cuando quieras escucharme.”</p>
-      <div class="monogram-line">F · R · E · D</div>
+      <p class="subtitle">Cuatro canciones que empiezan con las letras de tu nombre y mi voz para acompañarte.</p>
+      <div class="name-row" aria-label="Nombre formado por iniciales">
+        <span data-letter="a1">F</span>
+        <span data-letter="a2">R</span>
+        <span data-letter="a3">E</span>
+        <span data-letter="a4">D</span>
+      </div>
     </header>
 
-    <main class="split">
-      <section aria-label="Canciones y nota de voz">
-        <h2 class="section-label">Discos</h2>
-
-        <div class="track-grid">
-          <article class="track-card" data-card="t1">
-            <div class="track-head">
-              <button class="vinyl" type="button" data-target="t1" aria-label="Reproducir canción 1"><span class="vinyl-core">1</span></button>
-              <div>
-                <span class="tag-mini">Canción 1</span>
-                <h3 class="track-title">Pon aquí el nombre</h3>
-                <div class="eq"><i></i><i></i><i></i><i></i></div>
-              </div>
-            </div>
-            <audio id="t1" controls preload="metadata" src="cancion-1.mp3"></audio>
-          </article>
-
-          <article class="track-card" data-card="t2">
-            <div class="track-head">
-              <button class="vinyl" type="button" data-target="t2" aria-label="Reproducir canción 2"><span class="vinyl-core">2</span></button>
-              <div>
-                <span class="tag-mini">Canción 2</span>
-                <h3 class="track-title">Pon aquí el nombre</h3>
-                <div class="eq"><i></i><i></i><i></i><i></i></div>
-              </div>
-            </div>
-            <audio id="t2" controls preload="metadata" src="cancion-2.mp3"></audio>
-          </article>
-
-          <article class="track-card" data-card="t3">
-            <div class="track-head">
-              <button class="vinyl" type="button" data-target="t3" aria-label="Reproducir canción 3"><span class="vinyl-core">3</span></button>
-              <div>
-                <span class="tag-mini">Canción 3</span>
-                <h3 class="track-title">Pon aquí el nombre</h3>
-                <div class="eq"><i></i><i></i><i></i><i></i></div>
-              </div>
-            </div>
-            <audio id="t3" controls preload="metadata" src="cancion-3.mp3"></audio>
-          </article>
-
-          <article class="track-card" data-card="t4">
-            <div class="track-head">
-              <button class="vinyl" type="button" data-target="t4" aria-label="Reproducir canción 4"><span class="vinyl-core">4</span></button>
-              <div>
-                <span class="tag-mini">Canción 4</span>
-                <h3 class="track-title">Pon aquí el nombre</h3>
-                <div class="eq"><i></i><i></i><i></i><i></i></div>
-              </div>
-            </div>
-            <audio id="t4" controls preload="metadata" src="cancion-4.mp3"></audio>
-          </article>
-        </div>
-
-        <article class="voice-banner" data-card="t5">
-          <div class="track-head">
-            <button class="vinyl" type="button" data-target="t5" aria-label="Reproducir nota de voz"><span class="vinyl-core">♥</span></button>
-            <div>
-              <span class="tag-mini">Nota de voz</span>
-              <h3 class="track-title">Para cuando me quieras oír</h3>
-              <div class="eq"><i></i><i></i><i></i><i></i></div>
-            </div>
+    <div class="songs-grid">
+      <article class="song-card">
+        <div class="song-top">
+          <button class="disc" type="button" data-audio="a1" aria-label="Reproducir canción con F">
+            <span class="letter-core">F</span>
+          </button>
+          <div>
+            <div class="initial-tag">Empieza con F</div>
+            <h2 class="song-title">Pon aquí el título</h2>
           </div>
-          <audio id="t5" controls preload="metadata" src="audio-voz.mp3"></audio>
-        </article>
-      </section>
-
-      <aside class="letter-card" aria-label="Carta">
-        <div class="letter-kicker">Carta para ti</div>
-        <h2>Mi amor,</h2>
-        <p>Hoy celebro tu vida y todo lo que construimos día a día. Quise dejar estas cuatro canciones sonando para ti y mi voz cerca, incluso cuando nos toque estar lejos.</p>
-        <p>Gracias por tu paciencia, por tu risa y por hacer que cada plan valga la pena. La versión en papel va contigo, pero este rincón queda aquí para cuando quieras volver.</p>
-        <div class="letter-sign">Con todo mi cariño, Amy ♥</div>
-
-        <div class="photo-slot">
-          <img src="foto.jpg" alt="Recuerdo juntos" onerror="this.parentElement.style.display='none'" />
         </div>
-      </aside>
-    </main>
+        <audio id="a1" controls preload="metadata" src="cancion-f.mp3"></audio>
+      </article>
 
-    <footer>Hecho por Amy · Oído</footer>
-  </div>
+      <article class="song-card">
+        <div class="song-top">
+          <button class="disc" type="button" data-audio="a2" aria-label="Reproducir canción con R">
+            <span class="letter-core">R</span>
+          </button>
+          <div>
+            <div class="initial-tag">Empieza con R</div>
+            <h2 class="song-title">Pon aquí el título</h2>
+          </div>
+        </div>
+        <audio id="a2" controls preload="metadata" src="cancion-r.mp3"></audio>
+      </article>
 
-  <script>
-    const audios = Array.from(document.querySelectorAll('audio'));
-    document.querySelectorAll('.vinyl').forEach((btn) => {
-      const id = btn.dataset.target;
-      const audio = document.getElementById(id);
-      const card = document.querySelector(`[data-card="${id}"]`);
-      const core = btn.querySelector('.vinyl-core');
-      const initialLabel = core.textContent;
-
-      btn.addEventListener('click', () => {
-        audios.forEach((a) => { if (a !== audio) a.pause(); });
-        if (audio.paused) audio.play().catch(() => {});
-        else audio.pause();
-      });
-
-      const sync = (playing) => {
-        btn.classList.toggle('playing', playing);
-        card.classList.toggle('playing', playing);
-        core.textContent = playing ? '❚❚' : initialLabel;
-      };
-
-      audio.addEventListener('play', () => {
-        audios.forEach((a) => { if (a !== audio) a.pause(); });
-        sync(true);
-      });
-      audio.addEventListener('pause', () => sync(false));
-      audio.addEventListener('ended', () => sync(false));
-    });
-  </script>
-</body>
-</html>
+      <article class="song-card">
+        <div class="song-top">
+          <button class="disc" type="button" data-audio="a3" aria-label="Reproducir canción con E">
