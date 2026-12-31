@@ -3,97 +3,266 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sentido del Oído — Para Fred</title>
+  <title>Oído — Para Fred</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f1ea;
-      --card: #fffdf9;
-      --ink: #1b1918;
-      --muted: #5f5852;
-      --accent: #6e1d2b;
-      --border: #1b1918;
+      --bg-1: #230c14;
+      --bg-2: #4a1525;
+      --bg-3: #d9b89c;
+      --paper: #fcf7f0;
+      --ink: #1e1417;
+      --muted: #6b565c;
+      --wine: #7a1c32;
+      --wine-soft: #f5e6ea;
+      --gold: #d4a359;
+      --vinyl: #141214;
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       min-height: 100vh;
       display: grid;
       place-items: center;
-      padding: 20px;
-      background: var(--bg);
+      padding: 22px 16px;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       color: var(--ink);
-      font-family: system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(212, 163, 89, 0.28), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(122, 28, 50, 0.55), transparent 50%),
+        linear-gradient(155deg, var(--bg-1) 0%, var(--bg-2) 55%, #16090d 100%);
     }
-    .card {
+
+    .shell {
       width: 100%;
-      max-width: 420px;
-      background: var(--card);
-      border: 2px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
-      box-shadow: 0 10px 30px rgba(0,0,0,.08);
+      max-width: 440px;
+      background: linear-gradient(180deg, #fffcf8 0%, var(--paper) 100%);
+      border-radius: 28px;
+      padding: 28px 22px 24px;
+      border: 1px solid rgba(212, 163, 89, 0.45);
+      box-shadow:
+        0 26px 60px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
-    .tag {
-      display: inline-block;
-      background: var(--ink);
-      color: #fff;
-      font-size: 11px;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      padding: 5px 10px;
+
+    .top {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
       border-radius: 999px;
+      background: linear-gradient(135deg, var(--wine), #9d2944);
+      color: #fff5f7;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      box-shadow: 0 6px 16px rgba(122, 28, 50, 0.3);
     }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
     h1 {
       margin: 14px 0 6px;
-      font-size: 28px;
-      line-height: 1.15;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 32px;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--wine);
     }
-    .sub {
-      margin: 0 0 20px;
-      color: var(--muted);
+
+    .subtitle {
+      margin: 0;
       font-size: 14px;
+      color: var(--muted);
     }
-    .track {
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
+
+    .discs {
+      display: grid;
+      gap: 16px;
+    }
+
+    .disc-card {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 14px;
+      align-items: center;
       padding: 14px;
-      margin-bottom: 12px;
-      background: #faf6f0;
+      border-radius: 20px;
+      background: #ffffff;
+      border: 1px solid rgba(122, 28, 50, 0.14);
+      box-shadow: 0 10px 24px rgba(30, 20, 23, 0.07);
     }
-    .track-title {
+
+    .vinyl-btn {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      cursor: pointer;
+      background:
+        repeating-radial-gradient(
+          circle at center,
+          var(--vinyl) 0px,
+          var(--vinyl) 3px,
+          #2b2528 4px,
+          var(--vinyl) 5.5px
+        );
+      box-shadow:
+        0 10px 20px rgba(0, 0, 0, 0.32),
+        inset 0 0 0 2px rgba(212, 163, 89, 0.25);
+      display: grid;
+      place-items: center;
+      transition: transform 0.2s ease;
+    }
+
+    .vinyl-btn:active { transform: scale(0.96); }
+
+    .vinyl-btn.playing {
+      animation: spin 4.2s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .label-center {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--wine));
+      display: grid;
+      place-items: center;
+      color: #fff;
       font-weight: 700;
-      font-size: 15px;
-      margin-bottom: 8px;
+      font-size: 13px;
+      box-shadow: 0 0 0 3px var(--vinyl);
     }
-    audio { width: 100%; }
-    .note {
-      margin-top: 18px;
+
+    .label-center.alt {
+      background: linear-gradient(135deg, #b83352, #4a1525);
+    }
+
+    .meta-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--wine);
+      background: var(--wine-soft);
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+
+    .track-name {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 8px;
+    }
+
+    audio {
+      width: 100%;
+      height: 34px;
+      accent-color: var(--wine);
+    }
+
+    .footer {
+      margin-top: 22px;
       padding-top: 14px;
-      border-top: 1px dashed #c8bfb5;
+      border-top: 1px dashed rgba(122, 28, 50, 0.25);
+      text-align: center;
       font-size: 13px;
       color: var(--muted);
-      text-align: center;
     }
-    .note strong { color: var(--accent); }
+
+    .footer span {
+      color: var(--wine);
+      font-weight: 700;
+    }
   </style>
 </head>
 <body>
-  <main class="card">
-    <span class="tag">Cinco Sentidos · Oído</span>
-    <h1>Feliz cumpleaños, Fred</h1>
-    <p class="sub">Para cuando quieras escucharme o poner nuestra canción.</p>
+  <main class="shell">
+    <header class="top">
+      <div class="pill"><span class="dot"></span>Oído</div>
+      <h1>Feliz cumpleaños, Fred</h1>
+      <p class="subtitle">Toca un disco para escuchar.</p>
+    </header>
 
-    <section class="track">
-      <div class="track-title">1. Nota de voz para ti</div>
-      <audio controls preload="metadata" src="audio-voz.mp3"></audio>
+    <section class="discs">
+      <article class="disc-card">
+        <button class="vinyl-btn" type="button" data-audio="voice" aria-label="Reproducir nota de voz">
+          <div class="label-center">▶</div>
+        </button>
+        <div>
+          <span class="meta-tag">Lado A · Voz</span>
+          <h2 class="track-name">Nota para ti</h2>
+          <audio id="voice" controls preload="metadata" src="audio-voz.mp3"></audio>
+        </div>
+      </article>
+
+      <article class="disc-card">
+        <button class="vinyl-btn" type="button" data-audio="song" aria-label="Reproducir canción">
+          <div class="label-center alt">♪</div>
+        </button>
+        <div>
+          <span class="meta-tag">Lado B · Música</span>
+          <h2 class="track-name">Nuestra canción</h2>
+          <audio id="song" controls preload="metadata" src="cancion.mp3"></audio>
+        </div>
+      </article>
     </section>
 
-    <section class="track">
-      <div class="track-title">2. Nuestra canción</div>
-      <audio controls preload="metadata" src="cancion.mp3"></audio>
-    </section>
-
-    <p class="note">Hecho con cariño por <strong>Amy</strong> ♥</p>
+    <footer class="footer">Con todo mi cariño, <span>Amy</span> ♥</footer>
   </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.vinyl-btn');
+    buttons.forEach((btn) => {
+      const audio = document.getElementById(btn.dataset.audio);
+      const icon = btn.querySelector('.label-center');
+
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('audio').forEach((other) => {
+          if (other !== audio) other.pause();
+        });
+        if (audio.paused) audio.play().catch(() => {});
+        else audio.pause();
+      });
+
+      audio.addEventListener('play', () => {
+        btn.classList.add('playing');
+        icon.textContent = '❚❚';
+      });
+      audio.addEventListener('pause', () => {
+        btn.classList.remove('playing');
+        icon.textContent = btn.dataset.audio === 'voice' ? '▶' : '♪';
+      });
+      audio.addEventListener('ended', () => {
+        btn.classList.remove('playing');
+        icon.textContent = btn.dataset.audio === 'voice' ? '▶' : '♪';
+      });
+    });
+  </script>
 </body>
 </html>
