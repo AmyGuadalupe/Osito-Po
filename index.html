@@ -50,7 +50,7 @@
       position: relative;
       max-width: 760px;
       margin: 0 auto;
-      padding: 24px 18px 60px;
+      padding: 24px 18px 64px;
     }
 
     .topbar {
@@ -159,12 +159,12 @@
     }
     .monogram span { position: relative; }
     .monogram span::after {
-      content: '✨';
+      content: '✦';
       font-size: 10px;
       position: absolute;
       top: -8px;
       right: -10px;
-      opacity: 0.7;
+      opacity: 0.75;
     }
 
     .scrapbook-stack {
@@ -174,7 +174,6 @@
       position: relative;
     }
 
-    /* Anotaciones manuscritas más grandes e inclinadas */
     .doodle-note {
       position: absolute;
       font-family: 'Caveat', cursive;
@@ -213,10 +212,10 @@
       left: 20px;
       width: 55px;
       height: 18px;
-      background: rgba(229, 190, 123, 0.35);
+      background: rgba(229, 190, 123, 0.38);
       transform: rotate(-3deg);
-      border-left: 2px dashed rgba(255,255,255,0.4);
-      border-right: 2px dashed rgba(255,255,255,0.4);
+      border-left: 2px dashed rgba(255,255,255,0.45);
+      border-right: 2px dashed rgba(255,255,255,0.45);
     }
 
     .song-top {
@@ -255,8 +254,26 @@
     }
 
     .song-title { margin: 0; font-family: 'Fraunces', serif; font-size: 1.35rem; color: var(--ink); }
-    .song-decor-icon { margin-left: auto; font-size: 18px; color: var(--wine); opacity: 0.75; }
+    .song-decor-icon { margin-left: auto; font-size: 18px; color: var(--wine); opacity: 0.78; }
     audio { width: 100%; height: 36px; accent-color: var(--wine); }
+
+    .divider-doodle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 2px 0;
+      color: var(--gold);
+      font-family: 'Caveat', cursive;
+      font-size: 23px;
+    }
+    .divider-doodle svg {
+      width: 190px;
+      height: 28px;
+      stroke: var(--gold);
+      fill: none;
+      opacity: 0.85;
+    }
 
     .voice-box {
       background: linear-gradient(145deg, #fffcf6, #f2e3d0);
@@ -271,16 +288,39 @@
     .polaroid-badge {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
       background: #fff;
-      padding: 10px;
-      border-radius: 12px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      padding: 11px 14px;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.14);
       margin-top: 14px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--wine);
-      border: 1px solid rgba(229, 190, 123, 0.35);
+      border: 1px dashed rgba(110, 23, 44, 0.35);
+    }
+
+    .bottom-ornaments {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: var(--gold);
+      opacity: 0.9;
+    }
+    .bottom-ornaments svg {
+      width: 120px;
+      height: 36px;
+      stroke: var(--gold);
+      fill: none;
+    }
+    .bottom-ornaments span {
+      font-family: 'Caveat', cursive;
+      font-size: 23px;
+      transform: rotate(-3deg);
     }
 
     .page { display: none; }
@@ -325,7 +365,7 @@
       font-size: 13px;
       cursor: pointer;
     }
-    footer { margin-top: 48px; text-align: center; font-size: 12px; color: rgba(251, 244, 234, 0.65); }
+    footer { margin-top: 22px; text-align: center; font-size: 12px; color: rgba(251, 244, 234, 0.65); }
   </style>
 </head>
 <body>
@@ -334,14 +374,14 @@
   <section id="page-oido" class="page active">
     <div class="wrap">
       <div class="topbar">
-        <span class="badge">Sentido del Oído ✨</span>
+        <span class="badge">Sentido del Oído ✦</span>
         <button class="envelope-btn" type="button" onclick="goPage('page-carta')">
           <div class="envelope-icon">✉️</div>
           <div class="envelope-label">
             <span>Para ti</span>
             <strong>Carta para ti ♥</strong>
           </div>
-          <div class="envelope-decor">✨</div>
+          <div class="envelope-decor">✦</div>
         </button>
       </div>
 
@@ -355,18 +395,18 @@
 
       <main class="scrapbook-stack">
         <div class="doodle-note note-headphones">🎧 Escucha con<br>audífonos →</div>
-        <div class="doodle-note note-date">✨ 31 de<br>diciembre</div>
+        <div class="doodle-note note-date">✦ 31 de<br>diciembre</div>
         <div class="doodle-note note-love">♥ Hecho con<br>mucho amor</div>
         <div class="doodle-note note-listen">← Escúchame</div>
         <div class="doodle-note note-for">Para mi<br>amor 🎶</div>
-        <div class="doodle-note note-extra">¡Feliz<br>cumpleaños! ✨</div>
+        <div class="doodle-note note-extra">¡Feliz<br>cumpleaños! ✦</div>
 
         <article class="song-card">
           <div class="song-top">
             <button class="disc" type="button" data-audio="a1" aria-label="Reproducir canción F">
               <span class="vinyl-core">F</span>
             </button>
-            <h2 class="song-title">Flaca — Andrés Calamaro</h2>
+            <h2 class="song-title">Fat Bottomed Girls — Queen</h2>
             <span class="song-decor-icon">🎵</span>
           </div>
           <audio id="a1" controls preload="metadata" src="cancion-f.mp3"></audio>
@@ -377,8 +417,8 @@
             <button class="disc" type="button" data-audio="a2" aria-label="Reproducir canción R">
               <span class="vinyl-core">R</span>
             </button>
-            <h2 class="song-title">Rayando el Sol — Maná</h2>
-            <span class="song-decor-icon">✨</span>
+            <h2 class="song-title">Rocket Queen — Guns N' Roses</h2>
+            <span class="song-decor-icon">✦</span>
           </div>
           <audio id="a2" controls preload="metadata" src="cancion-r.mp3"></audio>
         </article>
@@ -388,8 +428,8 @@
             <button class="disc" type="button" data-audio="a3" aria-label="Reproducir canción E">
               <span class="vinyl-core">E</span>
             </button>
-            <h2 class="song-title">Eres — Café Tacvba</h2>
-            <span class="song-decor-icon">🌱</span>
+            <h2 class="song-title">Every Breath You Take — The Police</h2>
+            <span class="song-decor-icon">🌿</span>
           </div>
           <audio id="a3" controls preload="metadata" src="cancion-e.mp3"></audio>
         </article>
@@ -399,11 +439,21 @@
             <button class="disc" type="button" data-audio="a4" aria-label="Reproducir canción D">
               <span class="vinyl-core">D</span>
             </button>
-            <h2 class="song-title">De Música Ligera — Soda Stereo</h2>
-            <span class="song-decor-icon">🎸</span>
+            <h2 class="song-title">Diabla Soy Tu Fanático — Duki, Neo Pistea</h2>
+            <span class="song-decor-icon">♪</span>
           </div>
           <audio id="a4" controls preload="metadata" src="cancion-d.mp3"></audio>
         </article>
+
+        <div class="divider-doodle" aria-hidden="true">
+          <svg viewBox="0 0 200 28">
+            <path d="M4 14 Q24 2 44 14 T84 14 T124 14 T164 14 T196 14" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span>tu turno</span>
+          <svg viewBox="0 0 200 28">
+            <path d="M4 14 Q24 26 44 14 T84 14 T124 14 T164 14 T196 14" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
 
         <article class="voice-box">
           <div class="song-top">
@@ -414,9 +464,24 @@
           </div>
           <audio id="a5" controls preload="metadata" src="audio-voz.mp3"></audio>
           <div class="polaroid-badge">
-            <span>📸</span> Un mensajito de voz grabado con todo el corazón.
+            <span>🎙️ Un mensajito de voz grabado con todo el corazón.</span>
+            <span>✦ ♥ ✦</span>
           </div>
         </article>
+
+        <div class="bottom-ornaments" aria-hidden="true">
+          <svg viewBox="0 0 120 36">
+            <path d="M6 28 Q35 6 62 20 T114 10" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="44" cy="14" r="2.2" fill="#e5be7b"/>
+            <circle cx="84" cy="16" r="2.2" fill="#e5be7b"/>
+          </svg>
+          <span>siempre en tu oído</span>
+          <svg viewBox="0 0 120 36">
+            <path d="M6 10 Q42 26 70 14 T114 26" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="34" cy="19" r="2.2" fill="#e5be7b"/>
+            <circle cx="78" cy="17" r="2.2" fill="#e5be7b"/>
+          </svg>
+        </div>
       </main>
 
       <footer>Con todo mi amor, Amy ♥</footer>
