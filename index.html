@@ -25,7 +25,7 @@
         radial-gradient(circle at 15% 75%, rgba(230, 190, 122, 0.14), transparent 45%),
         var(--bg);
     }
-    .page { display: none; max-width: 980px; margin: 0 auto; padding: 34px 20px 72px; }
+    .page { display: none; max-width: 780px; margin: 0 auto; padding: 34px 20px 72px; }
     .page.active { display: block; animation: appear 0.3s ease; }
     @keyframes appear { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -33,12 +33,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       margin-bottom: 28px;
       flex-wrap: wrap;
     }
     .badge {
-      padding: 6px 16px;
+      padding: 7px 16px;
       border-radius: 999px;
       border: 1px solid rgba(230, 190, 122, 0.45);
       color: var(--gold);
@@ -48,67 +48,68 @@
       text-transform: uppercase;
     }
     .nav-btn {
-      border: 1px solid rgba(230, 190, 122, 0.55);
+      border: 1.5px solid rgba(230, 190, 122, 0.7);
       background: linear-gradient(135deg, var(--wine-2), var(--wine));
       color: #fff;
-      padding: 11px 20px;
+      padding: 15px 30px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 16px;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.42);
+      transition: transform 0.15s ease;
     }
-    .nav-btn.ghost { background: rgba(255,244,234,0.08); color: var(--cream); }
+    .nav-btn:hover { transform: translateY(-1px); }
+    .nav-btn.ghost { background: rgba(255,244,234,0.1); color: var(--cream); font-size: 14px; padding: 12px 22px; }
 
-    .hero { text-align: center; margin-bottom: 30px; }
+    .hero { text-align: center; margin-bottom: 28px; }
     h1 {
       margin: 0 0 10px;
       font-family: 'Fraunces', serif;
-      font-size: clamp(2.5rem, 6.5vw, 4.4rem);
+      font-size: clamp(2.5rem, 6.5vw, 4.3rem);
       line-height: 1;
       color: #ffe9c4;
     }
     .subtitle {
       margin: 0 auto;
-      max-width: 620px;
+      max-width: 600px;
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
       font-size: 1.5rem;
-      color: rgba(251,244,234,0.88);
+      color: rgba(251,244,234,0.9);
     }
 
     .name-row {
       display: flex;
       justify-content: center;
-      gap: 18px;
-      margin: 22px 0 30px;
+      gap: 20px;
+      margin: 22px 0 6px;
       font-family: 'Fraunces', serif;
-      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
       font-weight: 800;
       color: var(--gold);
     }
     .name-row span.lit {
       color: #fff;
-      text-shadow: 0 0 18px rgba(230, 190, 122, 0.9);
-      transform: scale(1.12);
+      text-shadow: 0 0 18px rgba(230, 190, 122, 0.95);
     }
 
-    .songs-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
+    /* Una sola columna: uno debajo del otro */
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
-    @media (max-width: 680px) { .songs-grid { grid-template-columns: 1fr; } }
 
     .song-card {
       background: var(--cream);
       color: var(--ink);
       border-radius: 26px;
-      padding: 22px;
+      padding: 22px 24px;
       box-shadow: 0 20px 44px rgba(0,0,0,0.38);
-      border: 1px solid rgba(230,190,122,0.5);
+      border: 1px solid rgba(230,190,122,0.55);
     }
-    .song-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .song-top { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
 
     .disc {
       width: 74px;
@@ -137,12 +138,11 @@
       place-items: center;
     }
 
-    .initial-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--wine); }
-    .song-title { margin: 2px 0 0; font-family: 'Fraunces', serif; font-size: 1.35rem; }
-    audio { width: 100%; height: 36px; accent-color: var(--wine); }
+    .song-title { margin: 0; font-family: 'Fraunces', serif; font-size: 1.45rem; }
+    audio { width: 100%; height: 38px; accent-color: var(--wine); }
 
     .voice-box {
-      margin-top: 20px;
+      margin-top: 8px;
       background: linear-gradient(145deg, #fffcf7, #f3e4d3);
       color: var(--ink);
       border-radius: 28px;
@@ -151,15 +151,8 @@
       box-shadow: 0 22px 48px rgba(0,0,0,0.4);
     }
 
-    /* Página 2: Carta interactiva */
-    .envelope-stage {
-      display: grid;
-      place-items: center;
-      min-height: 62vh;
-    }
     .seal-card {
       width: 100%;
-      max-width: 640px;
       background: linear-gradient(170deg, #fffcf7, #f5e7d6);
       color: var(--ink);
       border-radius: 30px;
@@ -171,42 +164,42 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      margin-top: 10px;
+      margin-top: 14px;
       border: 0;
       border-radius: 999px;
-      padding: 12px 22px;
+      padding: 14px 26px;
       background: linear-gradient(135deg, var(--wine-2), var(--wine));
       color: #fff;
       font-weight: 700;
+      font-size: 15px;
       cursor: pointer;
     }
     .letter-body {
       display: none;
-      margin-top: 22px;
-      padding-top: 20px;
+      margin-top: 24px;
+      padding-top: 22px;
       border-top: 1px dashed rgba(122,27,52,0.35);
     }
     .letter-body.open { display: block; animation: appear 0.35s ease; }
     .letter-body p {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.45rem;
+      font-size: 1.5rem;
       line-height: 1.62;
       margin: 0 0 16px;
     }
-    .sign { font-family: 'Fraunces', serif; color: var(--wine); font-weight: 700; font-size: 1.15rem; }
+    .sign { font-family: 'Fraunces', serif; color: var(--wine); font-weight: 700; font-size: 1.2rem; }
   </style>
 </head>
 <body>
-  <!-- PÁGINA 1: OÍDO (4 CANCIONES F-R-E-D + NOTA DE VOZ) -->
   <section id="page-oido" class="page active">
     <div class="topbar">
-      <span class="badge">Sentido del Oído</span>
-      <button class="nav-btn" type="button" onclick="goPage('page-carta')">Abrir mi carta →</button>
+      <span class="badge">Oído</span>
+      <button class="nav-btn" type="button" data-go="page-carta">Abrir mi carta →</button>
     </div>
 
     <header class="hero">
       <h1>Feliz cumpleaños, amor</h1>
-      <p class="subtitle">Cuatro canciones que empiezan con las letras de tu nombre y mi voz para acompañarte.</p>
+      <p class="subtitle">Cuatro canciones que forman tu nombre y mi voz para acompañarte.</p>
       <div class="name-row" aria-label="Nombre formado por iniciales">
         <span data-letter="a1">F</span>
         <span data-letter="a2">R</span>
@@ -215,33 +208,118 @@
       </div>
     </header>
 
-    <div class="songs-grid">
+    <div class="stack">
       <article class="song-card">
         <div class="song-top">
-          <button class="disc" type="button" data-audio="a1" aria-label="Reproducir canción con F">
+          <button class="disc" type="button" data-audio="a1" aria-label="Reproducir canción 1">
             <span class="letter-core">F</span>
           </button>
-          <div>
-            <div class="initial-tag">Empieza con F</div>
-            <h2 class="song-title">Pon aquí el título</h2>
-          </div>
+          <h2 class="song-title">Pon aquí el título</h2>
         </div>
         <audio id="a1" controls preload="metadata" src="cancion-f.mp3"></audio>
       </article>
 
       <article class="song-card">
         <div class="song-top">
-          <button class="disc" type="button" data-audio="a2" aria-label="Reproducir canción con R">
+          <button class="disc" type="button" data-audio="a2" aria-label="Reproducir canción 2">
             <span class="letter-core">R</span>
           </button>
-          <div>
-            <div class="initial-tag">Empieza con R</div>
-            <h2 class="song-title">Pon aquí el título</h2>
-          </div>
+          <h2 class="song-title">Pon aquí el título</h2>
         </div>
         <audio id="a2" controls preload="metadata" src="cancion-r.mp3"></audio>
       </article>
 
       <article class="song-card">
         <div class="song-top">
-          <button class="disc" type="button" data-audio="a3" aria-label="Reproducir canción con E">
+          <button class="disc" type="button" data-audio="a3" aria-label="Reproducir canción 3">
+            <span class="letter-core">E</span>
+          </button>
+          <h2 class="song-title">Pon aquí el título</h2>
+        </div>
+        <audio id="a3" controls preload="metadata" src="cancion-e.mp3"></audio>
+      </article>
+
+      <article class="song-card">
+        <div class="song-top">
+          <button class="disc" type="button" data-audio="a4" aria-label="Reproducir canción 4">
+            <span class="letter-core">D</span>
+          </button>
+          <h2 class="song-title">Pon aquí el título</h2>
+        </div>
+        <audio id="a4" controls preload="metadata" src="cancion-d.mp3"></audio>
+      </article>
+
+      <article class="voice-box">
+        <div class="song-top">
+          <button class="disc" type="button" data-audio="a5" aria-label="Reproducir nota de voz">
+            <span class="letter-core">♥</span>
+          </button>
+          <h2 class="song-title">Para cuando me quieras escuchar</h2>
+        </div>
+        <audio id="a5" controls preload="metadata" src="audio-voz.mp3"></audio>
+      </article>
+    </div>
+  </section>
+
+  <section id="page-carta" class="page">
+    <div class="topbar">
+      <button class="nav-btn ghost" type="button" data-go="page-oido">← Volver</button>
+      <span class="badge">Carta</span>
+    </div>
+
+    <div class="seal-card">
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:2.5rem;margin:0 0 8px;color:var(--wine);">Para ti, mi amor</h2>
+      <p style="margin:0;color:#5a454c;">Toca el botón para desplegar la carta completa.</p>
+      <button class="seal-btn" type="button" id="toggleLetter">Abrir / cerrar carta</button>
+
+      <div class="letter-body" id="letterBody">
+        <p>Hoy celebro tu vida y todo lo que compartimos. Elegí estas cuatro canciones para que cada inicial forme tu nombre y dejé mi nota de voz para acompañarte cuando quieras.</p>
+        <p>Gracias por tu paciencia, por tu risa y por hacer que cada momento valga la pena. Te quiero muchísimo.</p>
+        <div class="sign">Con todo mi cariño, Amy ♥</div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function goPage(id) {
+      document.querySelectorAll('.page').forEach((p) => p.classList.remove('active'));
+      const target = document.getElementById(id);
+      if (target) target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('[data-go]').forEach((btn) => {
+      btn.addEventListener('click', () => goPage(btn.dataset.go));
+    });
+
+    document.getElementById('toggleLetter').addEventListener('click', () => {
+      document.getElementById('letterBody').classList.toggle('open');
+    });
+
+    const audios = Array.from(document.querySelectorAll('audio'));
+    document.querySelectorAll('.disc').forEach((btn) => {
+      const id = btn.dataset.audio;
+      const audio = document.getElementById(id);
+      const letter = document.querySelector(`[data-letter="${id}"]`);
+
+      btn.addEventListener('click', () => {
+        audios.forEach((a) => { if (a !== audio) a.pause(); });
+        if (audio.paused) audio.play().catch(() => {});
+        else audio.pause();
+      });
+
+      const sync = (playing) => {
+        btn.classList.toggle('playing', playing);
+        if (letter) letter.classList.toggle('lit', playing);
+      };
+
+      audio.addEventListener('play', () => {
+        audios.forEach((a) => { if (a !== audio) a.pause(); });
+        sync(true);
+      });
+      audio.addEventListener('pause', () => sync(false));
+      audio.addEventListener('ended', () => sync(false));
+    });
+  </script>
+</body>
+</html>
