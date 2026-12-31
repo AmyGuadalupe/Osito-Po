@@ -212,3 +212,238 @@
       display: flex;
       align-items: flex-end;
       gap: 3px;
+      height: 18px;
+      margin-top: 6px;
+    }
+
+    .eq i {
+      display: block;
+      width: 4px;
+      height: 5px;
+      border-radius: 3px;
+      background: var(--wine-bright);
+    }
+
+    .track-card.playing .eq i,
+    .voice-banner.playing .eq i {
+      animation: eqBounce 0.7s ease-in-out infinite alternate;
+    }
+    .eq i:nth-child(2) { animation-delay: 0.15s; }
+    .eq i:nth-child(3) { animation-delay: 0.3s; }
+    .eq i:nth-child(4) { animation-delay: 0.45s; }
+
+    @keyframes eqBounce {
+      from { height: 4px; }
+      to { height: 18px; }
+    }
+
+    audio { width: 100%; height: 38px; accent-color: var(--wine); }
+
+    .voice-banner {
+      margin-top: 18px;
+      background: linear-gradient(145deg, #fffcf7, #f3e4d2);
+      color: var(--ink);
+      border-radius: 28px;
+      padding: 24px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.42);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Carta siempre visible al costado */
+    .letter-card {
+      position: sticky;
+      top: 24px;
+      background: linear-gradient(170deg, #fffcf7 0%, #f5e8d8 100%);
+      color: var(--ink);
+      border-radius: 30px;
+      padding: 34px 30px;
+      border: 1.5px solid rgba(229, 190, 123, 0.75);
+      box-shadow: 0 26px 58px rgba(0, 0, 0, 0.45);
+    }
+
+    @media (max-width: 900px) {
+      .letter-card { position: static; }
+    }
+
+    .letter-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--wine);
+      margin-bottom: 8px;
+    }
+
+    .letter-card h2 {
+      margin: 0 0 18px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.5rem;
+      line-height: 1;
+      color: var(--wine);
+    }
+
+    .letter-card p {
+      margin: 0 0 16px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.32rem;
+      line-height: 1.62;
+    }
+
+    .letter-sign {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px dashed rgba(110, 23, 44, 0.3);
+      font-family: 'Fraunces', serif;
+      font-size: 1.1rem;
+      color: var(--wine);
+    }
+
+    .photo-slot {
+      margin-top: 22px;
+      text-align: center;
+    }
+
+    .photo-slot img {
+      width: 100%;
+      max-height: 290px;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 2px solid var(--gold);
+    }
+
+    footer {
+      margin-top: 48px;
+      text-align: center;
+      font-size: 13px;
+      color: rgba(251, 244, 234, 0.65);
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="kicker">Sentido del Oído</div>
+      <h1>Feliz cumpleaños, amor</h1>
+      <p class="hero-quote">“Cuatro canciones para armar tu nombre y una voz para cuando quieras escucharme.”</p>
+      <div class="monogram-line">F · R · E · D</div>
+    </header>
+
+    <main class="split">
+      <section aria-label="Canciones y nota de voz">
+        <h2 class="section-label">Discos</h2>
+
+        <div class="track-grid">
+          <article class="track-card" data-card="t1">
+            <div class="track-head">
+              <button class="vinyl" type="button" data-target="t1" aria-label="Reproducir canción 1"><span class="vinyl-core">1</span></button>
+              <div>
+                <span class="tag-mini">Canción 1</span>
+                <h3 class="track-title">Pon aquí el nombre</h3>
+                <div class="eq"><i></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <audio id="t1" controls preload="metadata" src="cancion-1.mp3"></audio>
+          </article>
+
+          <article class="track-card" data-card="t2">
+            <div class="track-head">
+              <button class="vinyl" type="button" data-target="t2" aria-label="Reproducir canción 2"><span class="vinyl-core">2</span></button>
+              <div>
+                <span class="tag-mini">Canción 2</span>
+                <h3 class="track-title">Pon aquí el nombre</h3>
+                <div class="eq"><i></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <audio id="t2" controls preload="metadata" src="cancion-2.mp3"></audio>
+          </article>
+
+          <article class="track-card" data-card="t3">
+            <div class="track-head">
+              <button class="vinyl" type="button" data-target="t3" aria-label="Reproducir canción 3"><span class="vinyl-core">3</span></button>
+              <div>
+                <span class="tag-mini">Canción 3</span>
+                <h3 class="track-title">Pon aquí el nombre</h3>
+                <div class="eq"><i></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <audio id="t3" controls preload="metadata" src="cancion-3.mp3"></audio>
+          </article>
+
+          <article class="track-card" data-card="t4">
+            <div class="track-head">
+              <button class="vinyl" type="button" data-target="t4" aria-label="Reproducir canción 4"><span class="vinyl-core">4</span></button>
+              <div>
+                <span class="tag-mini">Canción 4</span>
+                <h3 class="track-title">Pon aquí el nombre</h3>
+                <div class="eq"><i></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <audio id="t4" controls preload="metadata" src="cancion-4.mp3"></audio>
+          </article>
+        </div>
+
+        <article class="voice-banner" data-card="t5">
+          <div class="track-head">
+            <button class="vinyl" type="button" data-target="t5" aria-label="Reproducir nota de voz"><span class="vinyl-core">♥</span></button>
+            <div>
+              <span class="tag-mini">Nota de voz</span>
+              <h3 class="track-title">Para cuando me quieras oír</h3>
+              <div class="eq"><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <audio id="t5" controls preload="metadata" src="audio-voz.mp3"></audio>
+        </article>
+      </section>
+
+      <aside class="letter-card" aria-label="Carta">
+        <div class="letter-kicker">Carta para ti</div>
+        <h2>Mi amor,</h2>
+        <p>Hoy celebro tu vida y todo lo que construimos día a día. Quise dejar estas cuatro canciones sonando para ti y mi voz cerca, incluso cuando nos toque estar lejos.</p>
+        <p>Gracias por tu paciencia, por tu risa y por hacer que cada plan valga la pena. La versión en papel va contigo, pero este rincón queda aquí para cuando quieras volver.</p>
+        <div class="letter-sign">Con todo mi cariño, Amy ♥</div>
+
+        <div class="photo-slot">
+          <img src="foto.jpg" alt="Recuerdo juntos" onerror="this.parentElement.style.display='none'" />
+        </div>
+      </aside>
+    </main>
+
+    <footer>Hecho por Amy · Oído</footer>
+  </div>
+
+  <script>
+    const audios = Array.from(document.querySelectorAll('audio'));
+    document.querySelectorAll('.vinyl').forEach((btn) => {
+      const id = btn.dataset.target;
+      const audio = document.getElementById(id);
+      const card = document.querySelector(`[data-card="${id}"]`);
+      const core = btn.querySelector('.vinyl-core');
+      const initialLabel = core.textContent;
+
+      btn.addEventListener('click', () => {
+        audios.forEach((a) => { if (a !== audio) a.pause(); });
+        if (audio.paused) audio.play().catch(() => {});
+        else audio.pause();
+      });
+
+      const sync = (playing) => {
+        btn.classList.toggle('playing', playing);
+        card.classList.toggle('playing', playing);
+        core.textContent = playing ? '❚❚' : initialLabel;
+      };
+
+      audio.addEventListener('play', () => {
+        audios.forEach((a) => { if (a !== audio) a.pause(); });
+        sync(true);
+      });
+      audio.addEventListener('pause', () => sync(false));
+      audio.addEventListener('ended', () => sync(false));
+    });
+  </script>
+</body>
+</html>
